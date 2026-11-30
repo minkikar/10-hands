@@ -708,7 +708,14 @@ async function startScene() {
 
   // Render loop: runs only while the hero is on screen and the tab is visible.
   const clock = new THREE.Clock();
-  let visible = true, raf = 0, frames = 0, slowFrames = 0, sampleStart = performance.now(), downgraded = false;
+  let visible = true, raf = 0, frames = 0, slowFrames = 0, quality = 0;
+  let sampleStart = performance.now(), lastFrame = 0;
+  const giveUp = () => {
+    dead = true;
+    renderer.dispose();
+    io.disconnect();
+    fail();
+  };
   const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) requestRender(); }, { threshold: 0 });
   io.observe(hero);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { clock.getDelta(); requestRender(); } });
@@ -759,21 +766,28 @@ async function startScene() {
 
     renderer.render(s, camera);
 
-    // Adaptive quality: slow for two seconds → drop resolution once; still slow → stop and show the static hero.
-    frames++;
-    const cost = performance.now() - now;
-    if (cost > 120) slowFrames++;
-    if (slowFrames > 4 || (downgraded && now - sampleStart > 4500 && (frames * 1000) / (now - sampleStart) < 20)) {
-      dead = true;
-      renderer.dispose();
-      io.disconnect();
-      fail();
-      return;
-    }
-    if (!downgraded && now - sampleStart > 2000) {
-      const fps = (frames * 1000) / (now - sampleStart);
-      if (fps < 45 && dpr > 1) { dpr = 1; renderer.setPixelRatio(1); resize(); }
-      downgraded = true;
+    // Adaptive quality, measured only over continuous rendering. The loop pauses while the
+    // hero is scrolled away or the tab is hidden; that idle time must never count as slow frames.
+    const end = performance.now();
+    const resumed = end - lastFrame > 250;
+    lastFrame = end;
+    if (resumed) { frames = 0; sampleStart = end; }
+    else if (quality < 2) {
+      frames++;
+      slowFrames = end - now > 120 ? slowFrames + 1 : 0; // consecutive very slow frames
+      const span = end - sampleStart;
+      if (slowFrames > 5) return giveUp();
+      if (span > 2000) {
+        const fps = (frames * 1000) / span;
+        if (quality === 0) {
+          // first window: drop resolution once if needed, then measure again
+          if (fps < 45 && dpr > 1) { dpr = 1; renderer.setPixelRatio(1); resize(); }
+          quality = 1; frames = 0; sampleStart = end;
+        } else {
+          if (fps < 20) return giveUp();
+          quality = 2; // settled: stop measuring
+        }
+      }
     }
     if (!reduced && visible && !document.hidden) requestRender();
   }
