@@ -1,0 +1,280 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+
+const tracks = [
+  {
+    id: 'customers', code: 'H-01', h: 'For customers',
+    steps: [
+      ['Enquire', 'WhatsApp, call or fill the enquiry form with the service, your locality and the work.'],
+      ['Inspection or quote', 'We call back to fix a time. A professional visits, checks and quotes before starting.'],
+      ['Work and materials', 'The job gets done. Materials are ordered to site through 10 HANDS when needed.'],
+      ['Pay and review', 'Pay as agreed in your quote, then tell us how the professional did.'],
+    ],
+  },
+  {
+    id: 'professionals', code: 'H-02', h: 'For service professionals',
+    steps: [
+      ['Register', 'Share your trade, experience and the areas you work in.'],
+      ['Receive jobs', 'Get job requests near you and accept the ones that fit your schedule.'],
+      ['Order materials', 'Order the parts you need to the site instead of leaving the job.'],
+      ['Track your work', 'Keep your completed jobs and earnings in one place.'],
+    ],
+  },
+  {
+    id: 'vendors', code: 'H-03', h: 'For material vendors',
+    steps: [
+      ['Register your store', 'Hardware, electrical, plumbing, paint or building materials.'],
+      ['List products and prices', 'Share what you stock and at what price.'],
+      ['Receive orders', 'Get material orders from jobs running near your store.'],
+      ['Pack for dispatch', 'Keep the order ready for the delivery partner to collect.'],
+    ],
+  },
+  {
+    id: 'delivery', code: 'H-04', h: 'For delivery partners',
+    steps: [
+      ['Receive a request', 'Get pickup requests near you.'],
+      ['Collect', 'Pick up the packed order from the partner store.'],
+      ['Deliver to site', "Bring it to the customer's home or work site."],
+      ['Earn per delivery', 'Get paid for every completed delivery.'],
+    ],
+  },
+];
+
+const roadmap = [
+  ['Customer app', 'Booking, quotations, material orders, tracking, payments, ratings'],
+  ['Professional app', 'Job requests, quotations, material ordering, earnings'],
+  ['Vendor app', 'Product listings, stock, orders and sales'],
+  ['Admin dashboard', 'Users, payments, services, vendors, disputes and operations'],
+];
+---
+<Base title="How it works" description="How 10 HANDS works for customers, service professionals, material vendors and delivery partners in Hyderabad, Secunderabad and Medak.">
+  <PageHead
+    crumb="How it works"
+    title="Four sides, one job done properly"
+    lede="10 HANDS connects the customer, the professional, the material store and the delivery partner on every job. Today that runs on WhatsApp and phone; the apps come next."
+    tag={{ code: 'H-00', label: 'Process' }}
+  >
+    <nav slot="aside" aria-label="On this page">
+      <ul class="kp kp--one">
+        {tracks.map((t) => <li><a href={`#${t.id}`}><span class="dim">{t.code}</span>{t.h}</a></li>)}
+        <li><a href="#road-h"><span class="dim">R-01</span>What we're building next</a></li>
+      </ul>
+    </nav>
+  </PageHead>
+
+  {tracks.map((t, i) => (
+    <section class={`section ${i % 2 ? 'section--bay' : ''}`} id={t.id} aria-labelledby={`${t.id}-h`}>
+      <div class="sheet">
+        <div class="sheet-head">
+          <div><h2 id={`${t.id}-h`}>{t.h}</h2></div>
+          <span class="tag"><b>{t.code}</b> {t.steps.length} steps</span>
+        </div>
+        <ol class="seq">
+          {t.steps.map(([h, p], n) => (
+            <li>
+              <span class="seq__n" aria-hidden="true">{n + 1}</span>
+              <h3>{h}</h3>
+              <p>{p}</p>
+            </li>
+          ))}
+        </ol>
+        {i > 0 && (
+          <p class="seq__more"><a class="link-arrow" href={`/partners#${t.id}`}>Register interest <Icon name="arrow" /></a></p>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--navy" aria-labelledby="road-h">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <h2 id="road-h">What we're building next</h2>
+          <p class="lede">The platform is planned as four apps. None of them is live yet. Bookings today run on WhatsApp, phone and this website.</p>
+        </div>
+        <span class="tag"><b>R-01</b> Roadmap</span>
+      </div>
+      <ul class="road">
+        {roadmap.map(([h, p]) => (
+          <li>
+            <h3>{h}</h3>
+            <p>{p}</p>
+            <span class="road__st">Planned</span>
+          </li>
+        ))}
+      </ul>
+      <p class="road__feat">Planned across the platform: OTP login, location-based services, live material-delivery tracking, notifications, order and job history, and customer support.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+
+  .kp {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1.5px solid var(--navy);
+  }
+  .kp li {
+    border-right: 1px solid var(--line-2);
+    border-bottom: 1px solid var(--line-2);
+  }
+  .kp li:nth-child(2n) {
+    border-right: 0;
+  }
+  .kp a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s3);
+    padding: var(--s3) var(--s4);
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: none;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .kp a:hover {
+    background: var(--bay);
+  }
+  .kp .dim {
+    flex: none;
+    color: var(--ink-2-strong);
+  }
+  .kp--one {
+    grid-template-columns: 1fr;
+  }
+  .kp--one li {
+    border-right: 0;
+  }
+  .kp--one li:last-child {
+    border-bottom: 0;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+  .jump a {
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--navy);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .jump a:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .seq {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s6) var(--s5);
+  }
+  .seq li {
+    position: relative;
+    padding-top: var(--s6);
+  }
+  .seq li::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    left: 2.75rem;
+    right: calc(-1 * var(--s5) + 0.5rem);
+    height: 1.5px;
+    background: var(--line-2);
+  }
+  .seq li:last-child::before {
+    display: none;
+  }
+  .seq__n {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1.5px solid var(--navy);
+    border-radius: 999px;
+    font-family: var(--display);
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .seq li:first-child .seq__n {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .seq h3 {
+    margin-top: var(--s5);
+  }
+  .seq p {
+    margin-top: var(--s3);
+    color: var(--ink-2-strong);
+  }
+  .seq__more {
+    margin-top: var(--s7);
+  }
+  .road {
+    list-style: none;
+    border-top: 1.5px solid var(--on-navy-line);
+  }
+  .road li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 6rem;
+    gap: var(--s5);
+    align-items: baseline;
+    padding: var(--s5) 0;
+    border-bottom: 1px solid var(--on-navy-line);
+  }
+  .road__st {
+    justify-self: end;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--on-navy-2);
+  }
+  .road p {
+    color: var(--on-navy-2);
+    font-size: 0.9688rem;
+  }
+  .road__feat {
+    margin-top: var(--s6);
+    color: var(--on-navy-2);
+    max-width: 62ch;
+  }
+  @media (max-width: 64rem) {
+    .seq {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .seq li:nth-child(2)::before {
+      display: none;
+    }
+  }
+  @media (max-width: 40rem) {
+    .seq {
+      grid-template-columns: 1fr;
+    }
+    .seq li::before {
+      display: none;
+    }
+    .road li {
+      grid-template-columns: 1fr auto;
+      gap: var(--s2) var(--s4);
+    }
+    .road li p {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

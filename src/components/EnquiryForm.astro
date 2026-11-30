@@ -1,0 +1,343 @@
+---
+import Icon from './Icon.astro';
+import { services, partnerCategories } from '../data/services';
+import { site } from '../config/site';
+const submitText = site.formEndpoint ? 'Send enquiry' : 'Review enquiry';
+
+interface Props {
+  /** Service name to preselect. */
+  preset?: string;
+  id?: string;
+}
+const { preset = '', id = 'enquiry' } = Astro.props;
+const uid = id;
+---
+<div class="enq" data-enquiry id={id}>
+  <form class="enq__form" novalidate data-enq-form>
+    <div class="enq__grid">
+      <div class="field">
+        <label for={`${uid}-name`}>Full name</label>
+        <input class="input" id={`${uid}-name`} name="name" autocomplete="name" placeholder="e.g. Sravani Reddy" aria-describedby={`${uid}-name-err`} />
+        <p class="err" id={`${uid}-name-err`} aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for={`${uid}-phone`}>Phone number</label>
+        <input class="input" id={`${uid}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" aria-describedby={`${uid}-phone-err`} />
+        <p class="err" id={`${uid}-phone-err`} aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for={`${uid}-location`}>Location</label>
+        <input class="input" id={`${uid}-location`} name="location" autocomplete="address-level3" placeholder="Locality, e.g. Kondapur" aria-describedby={`${uid}-location-hint ${uid}-location-err`} />
+        <p class="hint" id={`${uid}-location-hint`}>Area or landmark is enough for now.</p>
+        <p class="err" id={`${uid}-location-err`} aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for={`${uid}-service`}>Service category</label>
+        <select class="input" id={`${uid}-service`} name="service" aria-describedby={`${uid}-service-err`} data-service-select>
+          <option value="" selected={!preset}>Choose a service</option>
+          <optgroup label="Home services">
+            {services.map((s) => (
+              <option value={s.name} selected={preset === s.name}>{s.code} · {s.name}</option>
+            ))}
+          </optgroup>
+          <optgroup label="Join 10 HANDS">
+            {partnerCategories.map((p) => <option value={p} selected={preset === p}>{p}</option>)}
+          </optgroup>
+          <option value="Something else">Something else / not sure</option>
+        </select>
+        <p class="err" id={`${uid}-service-err`} aria-live="polite"></p>
+      </div>
+      <div class="field enq__wide">
+        <label for={`${uid}-desc`}>Work description</label>
+        <textarea class="input" id={`${uid}-desc`} name="description" rows="4" maxlength="1000" placeholder="What needs doing? e.g. Bathroom tap leaking, need it fixed this week. 2nd floor, lift available." aria-describedby={`${uid}-desc-err`}></textarea>
+        <p class="err" id={`${uid}-desc-err`} aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="enq__actions">
+      <button class="btn btn--primary" type="submit" data-submit>
+        <span data-submit-label data-text={submitText}>{submitText}</span>
+        <Icon name="arrow" />
+      </button>
+      <a class="btn btn--line" href="#" target="_blank" rel="noopener" data-enq-wa>
+        <Icon name="whatsapp" /> Send on WhatsApp instead
+      </a>
+    </div>
+    <p class="enq__note">We use your number only to reply to this enquiry.</p>
+    <p class="enq__fail" role="alert" hidden data-fail>
+      The enquiry couldn't be sent just now. Please send it on WhatsApp; your details are already filled in.
+    </p>
+  </form>
+
+  <div class="enq__done" hidden tabindex="-1" data-done>
+    <div class="enq__done-mark" aria-hidden="true"><Icon name="check" /></div>
+    <h3 data-done-title>Thank you.</h3>
+    <p class="enq__done-body" data-done-body></p>
+    <dl class="enq__summary" data-summary></dl>
+    <div class="enq__actions">
+      <a class="btn btn--primary" href="#" target="_blank" rel="noopener" data-done-wa>
+        <Icon name="whatsapp" /> Continue on WhatsApp
+      </a>
+      <button class="btn btn--line" type="button" data-edit>Edit enquiry</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { site } from '../config/site';
+  import { waLink, type EnquiryDetails } from '../lib/whatsapp';
+
+  type Field = 'name' | 'phone' | 'location' | 'service' | 'description';
+
+  const PHONE_RE = /^(?:\+?91[\s-]?|0)?[6-9]\d{9}$/;
+
+  function validate(values: Record<Field, string>): Partial<Record<Field, string>> {
+    const e: Partial<Record<Field, string>> = {};
+    const name = values.name.trim();
+    if (!name) e.name = 'Enter your name so we know who to ask for.';
+    else if (name.length < 2) e.name = 'Name looks too short.';
+    else if (!/^[\p{L} .'-]+$/u.test(name)) e.name = 'Use letters only in the name.';
+
+    const phone = values.phone.replace(/[\s()-]/g, '');
+    if (!phone) e.phone = 'Enter a phone number so we can call you back.';
+    else if (!PHONE_RE.test(phone)) e.phone = 'Enter a 10-digit Indian mobile number, e.g. 98765 43210.';
+
+    if (!values.location.trim()) e.location = 'Enter your locality, e.g. Kukatpally or Medak town.';
+    else if (values.location.trim().length < 3) e.location = 'Add a little more detail to the location.';
+
+    if (!values.service) e.service = 'Choose the service you need, or "Something else".';
+
+    const d = values.description.trim();
+    if (!d) e.description = 'Describe the work in a line or two.';
+    else if (d.length < 10) e.description = 'Add a bit more detail, at least 10 characters, so the right person comes prepared.';
+    return e;
+  }
+
+  function details(v: Record<Field, string>): EnquiryDetails {
+    const join = /^Register as/.test(v.service);
+    return {
+      service: v.service && v.service !== 'Something else' ? v.service : undefined,
+      intro: join ? `Hi 10 HANDS, I'd like to ${v.service.charAt(0).toLowerCase()}${v.service.slice(1)}.` : undefined,
+      name: v.name,
+      phone: v.phone,
+      location: v.location,
+      description: v.description,
+    };
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-enquiry]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-enq-form]')!;
+    const done = root.querySelector<HTMLElement>('[data-done]')!;
+    const waBtn = root.querySelector<HTMLAnchorElement>('[data-enq-wa]')!;
+    const submit = root.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]')!;
+    const fail = root.querySelector<HTMLElement>('[data-fail]')!;
+    const fields: Field[] = ['name', 'phone', 'location', 'service', 'description'];
+    const touched = new Set<Field>();
+
+    const read = () =>
+      Object.fromEntries(fields.map((f) => [f, (form.elements.namedItem(f) as HTMLInputElement).value])) as Record<Field, string>;
+
+    const show = (errors: Partial<Record<Field, string>>, only?: Set<Field>) => {
+      for (const f of fields) {
+        if (only && !only.has(f)) continue;
+        const el = form.elements.namedItem(f) as HTMLInputElement;
+        const msg = root.querySelector<HTMLElement>(`#${el.id}-err`)!;
+        msg.textContent = errors[f] ?? '';
+        el.setAttribute('aria-invalid', errors[f] ? 'true' : 'false');
+      }
+    };
+
+    const syncWa = () => (waBtn.href = waLink(details(read())));
+    syncWa();
+
+    form.addEventListener('input', (ev) => {
+      const t = ev.target as HTMLInputElement;
+      syncWa();
+      if (touched.has(t.name as Field)) show(validate(read()), new Set([t.name as Field]));
+    });
+    form.addEventListener('focusout', (ev) => {
+      const t = ev.target as HTMLInputElement;
+      if (!fields.includes(t.name as Field) || !t.value) return;
+      touched.add(t.name as Field);
+      show(validate(read()), new Set([t.name as Field]));
+    });
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      fail.hidden = true;
+      const values = read();
+      const errors = validate(values);
+      fields.forEach((f) => touched.add(f));
+      show(errors);
+      const first = fields.find((f) => errors[f]);
+      if (first) {
+        (form.elements.namedItem(first) as HTMLElement).focus();
+        return;
+      }
+
+      const d = details(values);
+      let delivered = false;
+
+      if (site.formEndpoint) {
+        submit.disabled = true;
+        submitLabel.textContent = 'Sending…';
+        try {
+          const body = new FormData();
+          for (const f of fields) body.append(f, values[f]);
+          if (site.web3formsKey) body.append('access_key', site.web3formsKey);
+          body.append('subject', `10 HANDS enquiry: ${values.service}`);
+          const res = await fetch(site.formEndpoint, { method: 'POST', body, headers: { Accept: 'application/json' } });
+          delivered = res.ok;
+        } catch {
+          delivered = false;
+        }
+        submit.disabled = false;
+        submitLabel.textContent = submitLabel.dataset.text ?? 'Send enquiry';
+        if (!delivered) {
+          syncWa();
+          fail.hidden = false;
+          return;
+        }
+      }
+
+      const first_name = values.name.trim().split(/\s+/)[0];
+      root.querySelector('[data-done-title]')!.textContent = delivered
+        ? `Thanks, ${first_name}. We've received your enquiry`
+        : `Thanks, ${first_name}. Your enquiry is ready to send`;
+      root.querySelector('[data-done-body]')!.textContent = delivered
+        ? `The 10 HANDS team will call you on ${values.phone.trim()} about your ${values.service.toLowerCase()} request. For a faster reply, continue on WhatsApp.`
+        : `Send it to the 10 HANDS team on WhatsApp to finish. Every detail below is already in the message, and the team replies there.`;
+      const dl = root.querySelector<HTMLElement>('[data-summary]')!;
+      dl.replaceChildren();
+      for (const [k, v] of [
+        ['Service', values.service],
+        ['Name', values.name],
+        ['Phone', values.phone],
+        ['Location', values.location],
+        ['Work', values.description],
+      ]) {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = k;
+        dd.textContent = v.trim();
+        row.append(dt, dd);
+        dl.append(row);
+      }
+      root.querySelector<HTMLAnchorElement>('[data-done-wa]')!.href = waLink(d);
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
+
+    root.querySelector('[data-edit]')!.addEventListener('click', () => {
+      done.hidden = true;
+      form.hidden = false;
+      (form.elements.namedItem('name') as HTMLElement).focus();
+    });
+
+    // Other components (service picker) can preselect the category.
+    root.addEventListener('enquiry:preset', (ev) => {
+      const sel = form.elements.namedItem('service') as HTMLSelectElement;
+      sel.value = (ev as CustomEvent<string>).detail;
+      syncWa();
+    });
+  });
+</script>
+
+<style>
+  .enq {
+    background: var(--white);
+    border: 1.5px solid var(--navy);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .enq__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s5) var(--s5);
+  }
+  .enq__wide {
+    grid-column: 1 / -1;
+  }
+  .enq__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s6);
+  }
+  .enq__note {
+    margin-top: var(--s4);
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .enq__fail {
+    margin-top: var(--s4);
+    padding: var(--s4);
+    border: 1.5px solid #c2410c;
+    background: #fff8f4;
+    color: #8a2f08;
+    font-weight: 500;
+  }
+  .enq__done {
+    outline: none;
+  }
+  .enq__done-mark {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--navy);
+    margin-bottom: var(--s5);
+  }
+  .enq__done-mark :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    stroke-width: 2.25;
+  }
+  .enq__done h3 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  }
+  .enq__done-body {
+    margin-top: var(--s3);
+    color: var(--ink-2-strong);
+    max-width: 52ch;
+  }
+  .enq__summary {
+    margin: var(--s6) 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .enq__summary :global(div) {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--s4);
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .enq__summary :global(dt) {
+    font-family: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-2-strong);
+    padding-top: 0.25rem;
+  }
+  .enq__summary :global(dd) {
+    margin: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 40rem) {
+    .enq__grid {
+      grid-template-columns: 1fr;
+    }
+    .enq__actions .btn {
+      width: 100%;
+    }
+    .enq__summary :global(div) {
+      grid-template-columns: 1fr;
+      gap: 0.125rem;
+    }
+  }
+</style>

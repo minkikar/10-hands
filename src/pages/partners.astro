@@ -1,0 +1,210 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../lib/whatsapp';
+import Plate from '../components/Plate.astro';
+
+const tracks = [
+  {
+    id: 'professionals',
+    code: 'P-01',
+    h: 'Service professionals',
+    lede: 'Electricians, plumbers, painters, CCTV and AC technicians, tile masons, railing fabricators, gypsum installers, carpenters and interior teams.',
+    get: ['Job requests from customers near you', 'Materials ordered to your site, so no shop runs mid-job', 'Accept the jobs that fit your schedule', 'A record of your work and earnings as the platform grows'],
+    send: ['Your trade and years of experience', 'Areas you can travel to', 'Whether you work alone or with a team', 'A few photos of past work, if you have them'],
+    intro: "Hi 10 HANDS, I'd like to register as a service professional.\nTrade: \nExperience: \nAreas I work in: ",
+    preset: 'Register as a service professional',
+  },
+  {
+    id: 'vendors',
+    code: 'P-02',
+    h: 'Material vendors',
+    lede: 'Hardware, electrical, plumbing, paint, tile and building-material stores in Hyderabad, Secunderabad and Medak.',
+    get: ['Orders from jobs running near your store', 'Your products and prices listed on 10 HANDS', 'Pickups handled by delivery partners', 'Repeat orders from professionals on the platform'],
+    send: ['Store name and location', 'Categories you stock', 'Opening hours', 'A contact for order confirmations'],
+    intro: "Hi 10 HANDS, I'd like to register my store as a material vendor.\nStore name: \nLocation: \nCategories: ",
+    preset: 'Register as a material vendor',
+  },
+  {
+    id: 'delivery',
+    code: 'P-03',
+    h: 'Delivery partners',
+    lede: 'Two-wheeler and small-vehicle riders who know their area and can move material orders from store to site.',
+    get: ['Pickup requests close to you', 'Short store-to-site runs', 'Earnings for every completed delivery', 'Work that fits around your hours'],
+    send: ['Your area', 'Vehicle type (two-wheeler, auto, mini-truck)', 'Hours you are available', 'Driving licence (we will ask for it later)'],
+    intro: "Hi 10 HANDS, I'd like to join as a delivery partner.\nArea: \nVehicle: \nAvailable hours: ",
+    preset: 'Register as a delivery partner',
+  },
+];
+---
+<Base title="Join as a partner" description="Join 10 HANDS as a service professional, material vendor or delivery partner in Hyderabad, Secunderabad and Medak.">
+  <PageHead
+    crumb="Partners"
+    title="The hands behind every home"
+    lede="10 HANDS works only as well as the professionals, stores and riders behind it. We're onboarding all three in Hyderabad, Secunderabad and Medak for launch."
+    tag={{ code: 'P-00', label: 'Partners' }}
+  >
+    <nav class="jump" aria-label="Partner types">
+      {tracks.map((t) => <a href={`#${t.id}`}><span class="dim">{t.code}</span> {t.h}</a>)}
+    </nav>
+    <Plate slot="aside" name="flow" ratio="4/3" eager alt="Flow drawing of a 10 HANDS job: the customer books a professional, the professional orders materials, a vendor packs them and a delivery partner brings them to site." code="P-00.1" caption="Four parties, one job." sizes="(min-width: 64rem) 34vw, 100vw" />
+  </PageHead>
+
+  {tracks.map((t, i) => (
+    <section class={`section ${i % 2 ? 'section--bay' : ''}`} id={t.id} aria-labelledby={`${t.id}-h`}>
+      <div class="sheet grid-10 trk">
+        <div class="trk__a">
+          <div class="trk__h">
+            <h2 id={`${t.id}-h`}>{t.h}</h2>
+            <span class="tag"><b>{t.code}</b></span>
+          </div>
+          <p class="lede">{t.lede}</p>
+          <div class="trk__cta">
+            <a class="btn btn--primary" href={waLink({ intro: t.intro })} target="_blank" rel="noopener" data-wa><Icon name="whatsapp" /> Register on WhatsApp</a>
+            <a class="link-arrow" href="#join" data-preset={t.preset}>Or use the form <Icon name="arrow" /></a>
+          </div>
+        </div>
+        <div class="trk__b">
+          <h3>What you get</h3>
+          <ul class="ruled">{t.get.map((g) => <li>{g}</li>)}</ul>
+        </div>
+        <div class="trk__c">
+          <h3>What to send us</h3>
+          <ul class="ruled">{t.send.map((g) => <li>{g}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--navy" aria-labelledby="join-h">
+    <div class="sheet grid-10 join">
+      <div class="join__a">
+        <h2 id="join-h">Register your interest</h2>
+        <p class="lede">Choose your partner type under "Service category" and tell us about your work, store or vehicle. The onboarding team will get in touch.</p>
+      </div>
+      <div class="join__b">
+        <EnquiryForm id="join" preset="Register as a service professional" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-preset]').forEach((a) => {
+    a.addEventListener('click', () => {
+      document.querySelector('#join')?.dispatchEvent(new CustomEvent('enquiry:preset', { detail: a.dataset.preset }));
+    });
+  });
+</script>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--navy);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .jump a .dim {
+    color: var(--ink-2-strong);
+  }
+  .jump a:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .jump a:hover .dim {
+    color: var(--on-navy-2);
+  }
+  .trk {
+    row-gap: var(--s7);
+    align-items: start;
+  }
+  .trk__a {
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: var(--s4);
+    justify-items: start;
+  }
+  .trk__h {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s4);
+    padding-bottom: var(--s4);
+    border-bottom: 1.5px solid var(--navy);
+  }
+  .trk__h .tag {
+    margin-top: var(--s2);
+  }
+  .trk__a h2 {
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  }
+  .trk__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s4) var(--s5);
+    margin-top: var(--s3);
+  }
+  .trk__b {
+    grid-column: 5 / span 3;
+  }
+  .trk__c {
+    grid-column: 8 / span 3;
+  }
+  .trk h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--s4);
+  }
+  .join {
+    row-gap: var(--s6);
+  }
+  .join__a {
+    grid-column: 1 / span 4;
+  }
+  .join__a .lede {
+    margin-top: var(--s4);
+  }
+  .join__b {
+    grid-column: 5 / span 6;
+    color: var(--ink);
+  }
+  .join__b :global(h3) {
+    color: var(--navy);
+  }
+  @media (max-width: 64rem) {
+    .trk__a {
+      grid-column: 1 / -1;
+    }
+    .trk__b {
+      grid-column: 1 / span 5;
+    }
+    .trk__c {
+      grid-column: 6 / span 5;
+    }
+    .join__a,
+    .join__b {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 40rem) {
+    .trk__b,
+    .trk__c {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>10 HANDS · Every home service. Every material. One platform.</title>
+  <meta name="description" content="Book painting, plumbing, electrical, CCTV, AC, tiling, gypsum, railings and interiors across Hyderabad, Secunderabad and Medak. Materials delivered to your site, targeting one hour." />
+  <meta name="theme-color" content="#0B1424" />
+  <link rel="icon" href="assets/10hands-favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+      // Never leave content hidden if scripts fail to arrive.
+      setTimeout(function () { if (!d.classList.contains('ready')) d.classList.add('no-gsap'); }, 3500);
+    })(document.documentElement);
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.2 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3a8 8 0 1 1 6.8 3.7Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.1 11.1 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.4Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h3.5l1.7 4.4-2.2 1.4a11 11 0 0 0 7.2 7.2l1.4-2.2L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar" data-bar>
+    <div class="bar__in">
+      <a class="bar__brand" href="#top" aria-label="10 HANDS, back to top">
+        <img src="assets/10hands-wordmark-white.svg" alt="10 HANDS" width="158" height="25" />
+      </a>
+      <nav class="bar__nav" id="nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#materials">1-hour materials</a>
+        <a href="#how">How it works</a>
+        <a href="#partners">Join as a partner</a>
+        <a href="#about">About</a>
+        <a href="#enquire">Contact</a>
+      </nav>
+      <a class="btn btn--wa bar__wa" href="#" data-wa target="_blank" rel="noopener">
+        <svg class="ic"><use href="#i-wa"/></svg><span>WhatsApp</span>
+      </a>
+      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav" data-menu>
+        <svg class="ic" data-menu-open><use href="#i-menu"/></svg>
+        <svg class="ic" data-menu-close hidden><use href="#i-close"/></svg>
+        <span class="sr">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-h">
+      <div class="hero__stage" aria-hidden="true">
+        <canvas class="hero__canvas" data-scene></canvas>
+        <div class="hero__fallback"></div>
+      </div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-h" class="hero__h" data-split>Every home service. Every material. One platform.</h1>
+          <p class="hero__sub" data-rise>Book a painter, plumber, electrician or any of seven other trades across Hyderabad, Secunderabad and Medak. When the job needs materials, we bring them to your site too, <strong>targeting one hour</strong>.</p>
+
+          <form class="glass starter" data-starter data-rise>
+            <div class="starter__row">
+              <label class="field">
+                <span class="field__l">What needs doing?</span>
+                <select class="input" name="service" data-starter-service>
+                  <option value="">Choose a service</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__l">Your locality</span>
+                <input class="input" name="location" placeholder="e.g. Gachibowli" autocomplete="address-level3" />
+              </label>
+            </div>
+            <div class="starter__act">
+              <button class="btn btn--primary" type="submit"><svg class="ic"><use href="#i-wa"/></svg>Get a quote on WhatsApp</button>
+              <a class="lnk" href="#enquire">Or use the enquiry form <svg class="ic"><use href="#i-arrow"/></svg></a>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="wrap hero__foot" data-rise>
+        <p class="hero__picks-l">Pick a trade</p>
+        <ul class="picks" data-picks></ul>
+        <p class="hero__cities"><svg class="ic"><use href="#i-pin"/></svg>Launching in Hyderabad · Secunderabad · Medak</p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="sec" id="services" aria-labelledby="svc-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <h2 id="svc-h" data-split>Ten trades, one number to message</h2>
+          <p class="lede" data-rise>From a leaking tap to a full interior fit-out. Every service is booked the same way, and every one can pull materials to the site. The five marked <em class="now">Booking now</em> are live first.</p>
+        </div>
+        <div class="bento" data-bento></div>
+        <div class="glass sheet" id="service-sheet" data-sheet aria-live="polite" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <!-- Material run -->
+    <section class="run" id="materials" aria-labelledby="run-h">
+      <div class="run__pin" data-run>
+        <div class="run__media" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/img/home-materials-sm.webp" />
+            <img src="assets/img/home-materials.webp" alt="" loading="lazy" width="1200" height="805" />
+          </picture>
+        </div>
+        <div class="wrap run__grid">
+          <div class="run__copy">
+            <h2 id="run-h">The shop trip, cut out of the job</h2>
+            <p class="lede">On most home jobs, work stops while someone goes for a missing part. 10 HANDS connects every job to nearby partner stores and delivery partners, so the materials come to the site instead.</p>
+            <a class="btn btn--primary" href="#" data-wa data-wa-service="Home Materials" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Order materials on WhatsApp</a>
+          </div>
+          <div class="glass clock" role="img" aria-label="Order to site in about 60 minutes: order, source, deliver, work continues.">
+            <div class="clock__face">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="clock__track" cx="100" cy="100" r="86" />
+                <circle class="clock__fill" cx="100" cy="100" r="86" data-clock-ring />
+              </svg>
+              <div class="clock__read"><span data-clock-min>60</span><small>min</small></div>
+            </div>
+            <ol class="stops" data-stops>
+              <li class="is-on"><b>Order</b><span>0 min</span><p>You or the professional on your job orders the materials through 10 HANDS.</p></li>
+              <li class="is-on"><b>Source</b><span>+5–10 min</span><p>The order goes to a nearby partner store that has the items in stock.</p></li>
+              <li class="is-on"><b>Deliver</b><span>+30–45 min</span><p>A delivery partner collects the order and brings it to your site.</p></li>
+              <li class="is-on"><b>Work continues</b><span>≈ 60 min</span><p>The professional keeps working. Nobody spends half a day at the hardware shop.</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap run__more">
+        <div class="run__bom">
+          <h3>What usually goes missing mid-job</h3>
+          <table class="bom">
+            <thead><tr><th scope="col">Trade</th><th scope="col">Typical run</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Electrician</th><td>FR wire, modular switches, MCBs</td></tr>
+              <tr><th scope="row">Plumber</th><td>CPVC pipe, taps, elbows and valves</td></tr>
+              <tr><th scope="row">Painter</th><td>Emulsion, putty, rollers and brushes</td></tr>
+              <tr><th scope="row">CCTV technician</th><td>Cat6 / coaxial cable, connectors, cameras</td></tr>
+              <tr><th scope="row">Gypsum installer</th><td>Boards, GI channels, screws</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="run__fine">
+          <h3>The fine print, in plain words</h3>
+          <ul class="ticks">
+            <li>The one-hour figure is a target, not a guarantee. It applies to items a partner store near your site has in stock.</li>
+            <li>It applies inside the active service area, which is opening locality by locality across Hyderabad, Secunderabad and Medak.</li>
+            <li>Before you confirm, we tell you the price and the expected arrival time. If an item isn't available locally, you'll know the real time first.</li>
+            <li>Bulky loads (large tile quantities, long pipe runs, gypsum boards) may need a small vehicle and take longer. We'll say so upfront.</li>
+          </ul>
+          <h3 class="mt">Who can order</h3>
+          <ul class="ticks">
+            <li>Customers: for a job a 10 HANDS professional is doing, or for your own worker.</li>
+            <li>Professionals on a 10 HANDS job: order mid-job instead of leaving the site.</li>
+            <li>Contractors and builders: ask us about repeat site orders.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="sec" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <h2 id="how-h" data-split>Four sides, one job done properly</h2>
+          <p class="lede" data-rise>10 HANDS connects the customer, the professional, the material store and the delivery partner on every job. Today that runs on WhatsApp and phone; the apps come next.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Who it works for" data-tabs>
+          <button role="tab" id="t-customers" aria-controls="p-customers" aria-selected="true">For customers</button>
+          <button role="tab" id="t-pros" aria-controls="p-pros" aria-selected="false" tabindex="-1">For professionals</button>
+          <button role="tab" id="t-vendors" aria-controls="p-vendors" aria-selected="false" tabindex="-1">For vendors</button>
+          <button role="tab" id="t-riders" aria-controls="p-riders" aria-selected="false" tabindex="-1">For delivery partners</button>
+        </div>
+        <div class="panels">
+          <ol class="flow" role="tabpanel" id="p-customers" aria-labelledby="t-customers">
+            <li><b>Tell us the job</b><p>Send a WhatsApp message or the enquiry form: the service, your locality, a line about the work. A photo helps.</p></li>
+            <li><b>Visit and quote</b><p>We call back to fix a time. A professional inspects, measures and quotes before any work starts.</p></li>
+            <li><b>Work, with materials on call</b><p>If the job needs materials, 10 HANDS sources them and gets them to the site while the work goes on.</p></li>
+            <li><b>Finish and pay</b><p>You check the work and pay as agreed in your quote. Then tell us how it went.</p></li>
+          </ol>
+          <ol class="flow" role="tabpanel" id="p-pros" aria-labelledby="t-pros" hidden>
+            <li><b>Register</b><p>Share your trade, experience and the areas you work in.</p></li>
+            <li><b>Receive jobs</b><p>Get job requests near you and accept the ones that fit your schedule.</p></li>
+            <li><b>Order materials</b><p>Order the parts you need to the site instead of leaving the job.</p></li>
+            <li><b>Track your work</b><p>Keep your completed jobs and earnings in one place.</p></li>
+          </ol>
+          <ol class="flow" role="tabpanel" id="p-vendors" aria-labelledby="t-vendors" hidden>
+            <li><b>Register your store</b><p>Hardware, electrical, plumbing, paint or building materials.</p></li>
+            <li><b>List products and prices</b><p>Share what you stock and at what price.</p></li>
+            <li><b>Receive orders</b><p>Get material orders from jobs running near your store.</p></li>
+            <li><b>Pack for dispatch</b><p>Keep the order ready for the delivery partner to collect.</p></li>
+          </ol>
+          <ol class="flow" role="tabpanel" id="p-riders" aria-labelledby="t-riders" hidden>
+            <li><b>Receive a request</b><p>Get pickup requests near you.</p></li>
+            <li><b>Collect</b><p>Pick up the packed order from the partner store.</p></li>
+            <li><b>Deliver to site</b><p>Bring it to the customer's home or work site.</p></li>
+            <li><b>Earn per delivery</b><p>Get paid for every completed delivery.</p></li>
+          </ol>
+        </div>
+
+        <div class="next">
+          <div>
+            <h3>What we're building next</h3>
+            <p>The platform is planned as four apps. None of them is live yet. Bookings today run on WhatsApp, phone and this website.</p>
+          </div>
+          <ul class="apps">
+            <li><b>Customer app</b><span>Booking, quotations, material orders, tracking, payments, ratings</span><i>Planned</i></li>
+            <li><b>Professional app</b><span>Job requests, quotations, material ordering, earnings</span><i>Planned</i></li>
+            <li><b>Vendor app</b><span>Product listings, stock, orders and sales</span><i>Planned</i></li>
+            <li><b>Admin dashboard</b><span>Users, payments, services, vendors, disputes and operations</span><i>Planned</i></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="sec sec--deep" id="about" aria-labelledby="about-h">
+      <div class="wrap about">
+        <div class="about__a">
+          <h2 id="about-h" data-split>Your home. Our hands.</h2>
+          <div class="about__body">
+            <p>Getting work done at home in India usually means managing it yourself. You find a worker through a neighbour, wait for them to turn up, then discover they need a part nobody bought. Someone goes to the market, the job pauses, and a two-hour fix takes two days.</p>
+            <p>10 HANDS puts the pieces in one place: professionals across ten trades, the stores that stock what they need, and delivery partners who carry it between them. The customer deals with one team, and the professional doesn't lose half a day to a shop run.</p>
+            <p>The long-term aim is a full home-services ecosystem, where services are on demand, professionals find steady work, vendors gain customers, deliveries are faster, and a home project can be managed end to end.</p>
+          </div>
+          <h3 class="mt">Built for</h3>
+          <ul class="chips">
+            <li>Homeowners</li><li>Apartment residents</li><li>Tenants</li><li>Property managers</li><li>Builders</li><li>Contractors</li><li>Interior designers</li><li>Offices</li><li>Shops and businesses</li><li>Real-estate companies</li>
+          </ul>
+        </div>
+        <div class="about__b">
+          <div class="glass area">
+            <h3>Starting in three places</h3>
+            <ul class="cities"><li>Hyderabad</li><li>Secunderabad</li><li>Medak</li></ul>
+            <p>The service area opens locality by locality. If you're not sure whether we reach you yet, ask on WhatsApp and we'll tell you straight.</p>
+            <a class="btn btn--ghost" href="#" data-wa data-wa-text="Hi 10 HANDS, do you cover my area? My locality is: " target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Check my area</a>
+          </div>
+          <h3 class="mt">Where we are</h3>
+          <ol class="phases">
+            <li class="is-now"><b>Build the foundation</b><p>Start with electrical, plumbing, CCTV, AC services and painting. Recruit reliable professionals and onboard the first material vendors.</p><i>Now</i></li>
+            <li class="is-now"><b>Launch locally</b><p>Open in a limited area, with bookings through WhatsApp, phone and this website.</p><i>Now</i></li>
+            <li><b>Prove the one-hour supply</b><p>Partner with local hardware, electrical, plumbing and building-material shops and test the delivery target within a set radius.</p><i>Next</i></li>
+            <li><b>Build the technology</b><p>Customer, professional and vendor apps and an admin dashboard, once demand and operations are proven.</p><i>Later</i></li>
+            <li><b>Expand</b><p>More services, more material categories, larger projects and new cities.</p><i>Later</i></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="sec" id="partners" aria-labelledby="partners-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <h2 id="partners-h" data-split>Bring your hands, your shop or your bike</h2>
+          <p class="lede" data-rise>10 HANDS works only as well as the professionals, stores and riders behind it. We're onboarding all three in Hyderabad, Secunderabad and Medak for launch.</p>
+        </div>
+        <div class="roles">
+          <article class="glass role" data-tilt>
+            <h3>Service professionals</h3>
+            <p class="role__lede">Electricians, plumbers, painters, CCTV and AC technicians, tile masons, railing fabricators, gypsum installers, carpenters and interior teams.</p>
+            <div class="role__cols">
+              <div><h4>What you get</h4><ul class="ticks"><li>Job requests from customers near you</li><li>Materials ordered to your site, so no shop runs mid-job</li><li>Accept the jobs that fit your schedule</li><li>A record of your work and earnings as the platform grows</li></ul></div>
+              <div><h4>What to send us</h4><ul class="dots"><li>Your trade and years of experience</li><li>Areas you can travel to</li><li>Whether you work alone or with a team</li><li>A few photos of past work, if you have them</li></ul></div>
+            </div>
+            <div class="role__act">
+              <a class="btn btn--primary" href="#" data-wa data-wa-text="Hi 10 HANDS, I'd like to register as a service professional.&#10;Trade: &#10;Experience: &#10;Areas I work in: " target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Register on WhatsApp</a>
+              <a class="lnk" href="#enquire" data-preset="Register as a service professional">Or use the form <svg class="ic"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="glass role" data-tilt>
+            <h3>Material vendors</h3>
+            <p class="role__lede">Hardware, electrical, plumbing, paint, tile and building-material stores in Hyderabad, Secunderabad and Medak.</p>
+            <div class="role__cols">
+              <div><h4>What you get</h4><ul class="ticks"><li>Orders from jobs running near your store</li><li>Your products and prices listed on 10 HANDS</li><li>Pickups handled by delivery partners</li><li>Repeat orders from professionals on the platform</li></ul></div>
+              <div><h4>What to send us</h4><ul class="dots"><li>Store name and location</li><li>Categories you stock</li><li>Opening hours</li><li>A contact for order confirmations</li></ul></div>
+            </div>
+            <div class="role__act">
+              <a class="btn btn--primary" href="#" data-wa data-wa-text="Hi 10 HANDS, I'd like to register my store as a material vendor.&#10;Store name: &#10;Location: &#10;Categories: " target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Register on WhatsApp</a>
+              <a class="lnk" href="#enquire" data-preset="Register as a material vendor">Or use the form <svg class="ic"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="glass role" data-tilt>
+            <h3>Delivery partners</h3>
+            <p class="role__lede">Two-wheeler and small-vehicle riders who know their area and can move material orders from store to site.</p>
+            <div class="role__cols">
+              <div><h4>What you get</h4><ul class="ticks"><li>Pickup requests close to you</li><li>Short store-to-site runs</li><li>Earnings for every completed delivery</li><li>Work that fits around your hours</li></ul></div>
+              <div><h4>What to send us</h4><ul class="dots"><li>Your area</li><li>Vehicle type (two-wheeler, auto, mini-truck)</li><li>Hours you are available</li><li>Driving licence (we will ask for it later)</li></ul></div>
+            </div>
+            <div class="role__act">
+              <a class="btn btn--primary" href="#" data-wa data-wa-text="Hi 10 HANDS, I'd like to join as a delivery partner.&#10;Area: &#10;Vehicle: &#10;Available hours: " target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Register on WhatsApp</a>
+              <a class="lnk" href="#enquire" data-preset="Register as a delivery partner">Or use the form <svg class="ic"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enquiry -->
+    <section class="sec sec--deep" id="enquire" aria-labelledby="enq-h">
+      <div class="wrap enq-grid">
+        <div class="enq-grid__a">
+          <h2 id="enq-h" data-split>Start an enquiry</h2>
+          <p class="lede">Fill this in and continue on WhatsApp, or message us directly. Either way, a person from the 10 HANDS team replies.</p>
+          <ul class="contact">
+            <li><a href="#" data-wa target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp the team</a></li>
+            <li><a href="#" data-tel><svg class="ic"><use href="#i-phone"/></svg><span data-phone-text></span></a></li>
+          </ul>
+        </div>
+
+        <div class="glass enq" data-enquiry>
+          <form class="enq__form" novalidate data-enq-form>
+            <div class="enq__fields">
+              <div class="field">
+                <label class="field__l" for="f-name">Full name</label>
+                <input class="input" id="f-name" name="name" autocomplete="name" placeholder="e.g. Sravani Reddy" aria-describedby="f-name-err" />
+                <p class="err" id="f-name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__l" for="f-phone">Phone number</label>
+                <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" aria-describedby="f-phone-err" />
+                <p class="err" id="f-phone-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__l" for="f-location">Location</label>
+                <input class="input" id="f-location" name="location" autocomplete="address-level3" placeholder="Locality, e.g. Kondapur" aria-describedby="f-location-hint f-location-err" />
+                <p class="hint" id="f-location-hint">Area or landmark is enough for now.</p>
+                <p class="err" id="f-location-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__l" for="f-service">Service category</label>
+                <select class="input" id="f-service" name="service" aria-describedby="f-service-err" data-form-service></select>
+                <p class="err" id="f-service-err" aria-live="polite"></p>
+              </div>
+              <div class="field field--wide">
+                <label class="field__l" for="f-description">Work description</label>
+                <textarea class="input" id="f-description" name="description" rows="4" maxlength="1000" placeholder="What needs doing? e.g. Bathroom tap leaking, need it fixed this week. 2nd floor, lift available." aria-describedby="f-description-err"></textarea>
+                <p class="err" id="f-description-err" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="enq__act">
+              <button class="btn btn--primary" type="submit" data-submit><span data-submit-label>Review enquiry</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+              <a class="btn btn--ghost" href="#" target="_blank" rel="noopener" data-enq-wa><svg class="ic"><use href="#i-wa"/></svg>Send on WhatsApp instead</a>
+            </div>
+            <p class="enq__note">We use your number only to reply to this enquiry.</p>
+            <p class="enq__fail" role="alert" hidden data-fail>The enquiry couldn't be sent just now. Please send it on WhatsApp; your details are already filled in.</p>
+          </form>
+          <div class="enq__done" hidden tabindex="-1" data-done>
+            <span class="enq__mark" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+            <h3 data-done-title>Thank you.</h3>
+            <p data-done-body></p>
+            <dl class="summary" data-summary></dl>
+            <div class="enq__act">
+              <a class="btn btn--primary" href="#" target="_blank" rel="noopener" data-done-wa><svg class="ic"><use href="#i-wa"/></svg>Continue on WhatsApp</a>
+              <button class="btn btn--ghost" type="button" data-edit>Edit enquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div class="foot__brand">
+        <img src="assets/10hands-wordmark-white.svg" alt="10 HANDS" width="220" height="35" loading="lazy" />
+        <p>Every home service. Every material. One platform.</p>
+      </div>
+      <nav aria-label="Services">
+        <p class="foot__h">Services</p>
+        <ul data-foot-services></ul>
+      </nav>
+      <nav aria-label="Platform">
+        <p class="foot__h">Platform</p>
+        <ul>
+          <li><a href="#materials">1-hour material delivery</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#partners">Join as a professional</a></li>
+          <li><a href="#partners">Become a vendor</a></li>
+          <li><a href="#partners">Deliver with us</a></li>
+          <li><a href="#about">About 10 HANDS</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="foot__h">Contact</p>
+        <ul>
+          <li><a href="#" data-wa target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="#" data-tel><span data-phone-text></span></a></li>
+          <li><a href="#enquire">Enquiry form</a></li>
+        </ul>
+        <p class="foot__status">Launching. Bookings by WhatsApp and phone.</p>
+      </div>
+    </div>
+    <div class="wrap foot__base">
+      <p>© <span data-year></span> 10 HANDS. Home services &amp; material supply, Hyderabad.</p>
+      <p>Your home. Our hands.</p>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

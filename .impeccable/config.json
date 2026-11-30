@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-11-30T12:30:50.189Z",
+        "reason": "agent: full-bleed section backgrounds; content sits in .wrap with min(100% - 2*pad) gutters and padded footer base, verified in 390/1440 captures"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-11-30T12:30:50.835Z",
+        "reason": "agent: .hero__fallback is the no-WebGL fallback, shown at 0.35 opacity only when .no-webgl is set"
+      }
+    ]
+  }
+}
