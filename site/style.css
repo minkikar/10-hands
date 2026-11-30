@@ -330,7 +330,7 @@ textarea.input { resize: vertical; min-height: 7.5rem; line-height: 1.5; }
   border: 1px solid var(--line);
   transform: translateZ(30px);
 }
-.card__name { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-family: var(--display); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.02em; line-height: 1.15; }
+.card__name { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.75rem; font-family: var(--display); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.02em; line-height: 1.15; }
 .card--xl .card__name { font-size: 1.625rem; }
 .card__line { font-size: 0.875rem; color: var(--ink-2); line-height: 1.4; }
 .card:not(.card--xl):not(.card--wide) .card__line { display: none; }
@@ -346,6 +346,14 @@ textarea.input { resize: vertical; min-height: 7.5rem; line-height: 1.5; }
 .sheet__intro { grid-column: 1 / -1; max-width: 62ch; color: var(--ink-2); font-size: 1.0625rem; }
 .sheet__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .sheet__act { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; }
+/* tablets and phones: title, buttons and intro stack instead of sharing a row */
+@media (max-width: 56rem) {
+  .sheet__top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .sheet__act .btn { width: 100%; }
+  .btn { white-space: normal; text-align: center; }
+}
 
 .ticks, .dots { display: grid; gap: 0.55rem; font-size: 0.9688rem; color: var(--ink-2); }
 .ticks li, .dots li { position: relative; padding-left: 1.5rem; }
@@ -511,6 +519,8 @@ textarea.input { resize: vertical; min-height: 7.5rem; line-height: 1.5; }
   .bento { grid-template-columns: repeat(3, 1fr); }
   .card--xl { grid-column: span 2; }
   .card--wide { grid-column: span 1; }
+  /* the last card fills the final row so the grid ends without a hole */
+  .card:last-child { grid-column: 1 / -1; }
   .card--wide .card__line { display: none; }
   .roles { grid-template-columns: 1fr; }
   .role__cols { grid-template-columns: 1fr 1fr; }
@@ -563,8 +573,10 @@ textarea.input { resize: vertical; min-height: 7.5rem; line-height: 1.5; }
   .starter__row { grid-template-columns: 1fr; }
   .starter__act .btn { width: 100%; }
   .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 11.5rem; gap: 0.75rem; }
-  .card--xl { grid-column: span 2; grid-row: span 1; grid-auto-rows: auto; }
-  .card--xl { min-height: 15rem; }
+  /* big first card takes two full rows, so it never spills onto the cards below it */
+  .card--xl { grid-column: span 2; grid-row: span 2; }
+  /* 12-column grids: eleven 2rem gaps alone are wider than a 360px phone, so go single-column */
+  .hero__grid, .sec__head, .run__grid, .run__more, .next, .about, .enq-grid { grid-template-columns: minmax(0, 1fr); }
   .card__cap { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; padding: 0.6rem 0.7rem; }
   .card__name { font-size: 1rem; flex-wrap: wrap; gap: 0.35rem; }
   .card--xl .card__name { font-size: 1.375rem; }
