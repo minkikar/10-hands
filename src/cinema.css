@@ -1,0 +1,158 @@
+/* Cinematic layer: grain, vignette, atmosphere and hover craft.
+   Applied only where it earns its place: the hero, the one-hour run, and the two dark closing sections.
+   Paper sections stay clean so the reading stays sharp. */
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- film grain: one static tile, no animation, no blend modes ---------- */
+.hero__stage::before,
+.run__media::before,
+.sec--deep::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image: var(--grain); background-size: 180px 180px; opacity: 0.07;
+}
+.sec--deep { isolation: isolate; overflow: clip; }
+.sec--deep::before { z-index: -1; }
+
+/* ---------- hero atmosphere ---------- */
+.hero__canvas { opacity: 0; transition: opacity 1.4s var(--ease); }
+.webgl-on .hero__canvas { opacity: 1; }
+.hero__fallback { filter: blur(3px) saturate(0.8); transform: scale(1.04); }
+.webgl-on .hero__fallback { opacity: 0; }
+/* warm light falling across the set, plus a soft vignette that pulls the eye in */
+.hero__stage::after {
+  background:
+    radial-gradient(ellipse 55% 60% at 70% 62%, rgb(242 140 40 / 0.1), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 62% 55%, transparent 45%, rgb(4 8 15 / 0.55) 100%),
+    linear-gradient(90deg, rgb(7 13 24 / 0.82) 0%, rgb(7 13 24 / 0.4) 40%, rgb(7 13 24 / 0) 68%),
+    linear-gradient(0deg, var(--bg) 0%, rgb(11 20 36 / 0) 22%);
+}
+
+/* ---------- one-hour run: depth behind the clock ---------- */
+.run__media img { filter: blur(3px) saturate(0.75); }
+.run__media::after {
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 50%, rgb(242 140 40 / 0.1), transparent 70%),
+    radial-gradient(ellipse 110% 100% at 50% 50%, transparent 40%, rgb(4 8 15 / 0.6) 100%),
+    linear-gradient(90deg, rgb(7 13 24 / 0.92) 0%, rgb(7 13 24 / 0.55) 55%, rgb(7 13 24 / 0.7) 100%);
+}
+.clock { box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.05), inset 0 1px 0 rgb(255 255 255 / 0.07); }
+.clock__fill { filter: drop-shadow(0 0 6px rgb(242 140 40 / 0.45)); }
+
+/* ---------- closing sections: a single low warm light, nothing more ---------- */
+#about::after, #enquire::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 70rem; height: 70rem; max-width: 140vw; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(242 140 40 / 0.07), transparent);
+}
+#about::after { right: -25rem; top: -10rem; }
+#enquire::after { left: -30rem; bottom: -22rem; }
+
+/* ---------- depth between connected sections ---------- */
+.paper { box-shadow: 0 -24px 60px -20px rgb(4 8 15 / 0.55); }
+.sec--deep { box-shadow: 0 -24px 60px -20px rgb(4 8 15 / 0.45); }
+.paper + .sec--deep { box-shadow: 0 -24px 60px -20px rgb(4 8 15 / 0.6); }
+
+/* ---------- hover craft ---------- */
+.btn--primary { position: relative; overflow: hidden; }
+.btn--primary::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform 700ms var(--ease);
+}
+.btn--primary:hover { transform: translateY(-1px); }
+.btn--primary:hover::after { transform: translateX(120%); }
+.btn--primary:active { transform: translateY(1px) scale(0.98); }
+.btn .ic { transition: transform 300ms var(--ease); }
+.btn:hover .ic { transform: translateX(2px); }
+.btn--wa:hover .ic, .btn--primary:hover .ic[viewBox] { transform: none; }
+
+.trade:hover .trade__name { transform: translateX(4px); }
+.trade__name { transition: transform 400ms var(--ease); }
+.trade[aria-pressed="true"] .trade__name { transform: none; }
+
+.role { transition: background-color 400ms var(--ease), padding 400ms var(--ease); }
+.role:hover { background: linear-gradient(90deg, rgb(23 36 59 / 0.035), transparent 80%); }
+.role h3 { transition: transform 400ms var(--ease); }
+.role:hover h3 { transform: translateX(4px); }
+
+.picks button { transition: transform 250ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease); }
+.picks button:hover { transform: translateY(-2px); }
+.trades__view { transition: box-shadow 500ms var(--ease); }
+.paper .flow li::before { transition: background-color 300ms var(--ease), border-color 300ms var(--ease), transform 400ms var(--ease); }
+.paper .flow li:hover::before { border-color: var(--orange); transform: scale(1.1); }
+
+/* ---------- mid-range phones: drop the costly bits ---------- */
+@media (max-width: 56rem) {
+  .hero__fallback, .run__media img { filter: none; }
+  .paper, .sec--deep, .paper + .sec--deep { box-shadow: none; }
+  #about::after, #enquire::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary::after { display: none; }
+  .hero__canvas { transition: none; }
+}
+
+/* Lenis owns scrolling when active; native smooth-scroll must step aside or the two fight. */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+html.lenis-stopped { overflow: hidden; }
+
+/* ================= V2 ================= */
+
+/* ---------- one-hour route: order → source → deliver → on site, tied to the scrolling clock ---------- */
+.route { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.route__track { position: relative; height: 2px; background: rgb(255 255 255 / 0.14); margin: 1.5rem 0.5rem 2.5rem; }
+.route__fill { position: absolute; inset: 0; background: var(--orange); transform-origin: left; box-shadow: 0 0 10px rgb(242 140 40 / 0.5); }
+.route__node { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.route__node i { display: block; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--bg-deep); border: 2px solid rgb(255 255 255 / 0.3); transition: background-color 400ms var(--ease), border-color 400ms var(--ease); }
+.route__node b { position: absolute; top: 1.35rem; left: 50%; transform: translateX(-50%); font-size: 0.8125rem; font-weight: 600; color: var(--ink-3); white-space: nowrap; transition: color 400ms var(--ease); }
+.route__node.is-on i { background: var(--orange); border-color: var(--orange); }
+.route__node.is-on b { color: var(--ink); }
+.route__node:first-of-type b { transform: none; left: -0.25rem; }
+.route__node:last-of-type b { transform: none; left: auto; right: -0.25rem; }
+.route__rider {
+  position: absolute; top: 50%; width: 1.25rem; height: 1.25rem; margin: -0.625rem 0 0 -0.625rem; border-radius: 50%;
+  background: var(--orange); box-shadow: 0 0 0 5px rgb(242 140 40 / 0.22), 0 6px 14px rgb(0 0 0 / 0.5);
+}
+@media (max-width: 56rem) { .run__pin { padding-block: 6rem 4rem; } }
+
+/* ---------- cursor-responsive light on the big panels ---------- */
+[data-glow] { position: relative; }
+[data-glow]::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, -50%), rgb(242 140 40 / 0.13), transparent 65%);
+  opacity: 0; transition: opacity 500ms var(--ease);
+}
+[data-glow]:hover::before { opacity: 1; }
+[data-glow] > * { position: relative; z-index: 1; }
+.trades__view[data-glow]::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -50%), rgb(242 140 40 / 0.1), transparent 65%); }
+.trades__view[data-glow] > .trades__photo { z-index: 0; }
+
+/* ---------- photography: one grade across every image so the set reads as one shoot ---------- */
+.trades__photo img, .run__media img { filter: contrast(1.04) saturate(0.94) sepia(0.05); }
+.run__media img { filter: blur(3px) contrast(1.04) saturate(0.78) sepia(0.05); }
+.trades__zoom img { transition: transform 900ms var(--ease); }
+.trades__view:hover .trades__zoom img { transform: scale(1.035); }
+
+/* ---------- tabs: one sliding pill ---------- */
+.tabs { position: relative; isolation: isolate; }
+.tabs__ind { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 999px; background: var(--ink); transition: transform 500ms var(--ease), width 500ms var(--ease), height 300ms var(--ease); }
+.tabs button[aria-selected="true"], .paper .tabs button[aria-selected="true"] { background: transparent; color: var(--bg); }
+.paper .tabs button[aria-selected="true"] { color: #fff; }
+@media (max-width: 40rem) { .tabs__ind { border-radius: var(--r-sm); } }
+
+/* ---------- mobile hero: headline and copy first, the still-life beneath them, then the quote form ---------- */
+@media (max-width: 56rem) {
+  .hero__copy .hero__stage {
+    position: relative; inset: auto; z-index: 0;
+    height: clamp(16rem, 80vw, 26rem);
+    margin-inline: calc(var(--pad) * -1); /* bleed to the screen edges */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%);
+  }
+  .hero__stage::after { background: radial-gradient(ellipse 90% 75% at 50% 50%, transparent 45%, rgb(4 8 15 / 0.5) 100%); }
+  .hero__canvas { touch-action: pan-y; }
+}

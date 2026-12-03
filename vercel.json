@@ -1,16 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "",
-  "buildCommand": "",
-  "outputDirectory": "site",
-  "redirects": [
-    { "source": "/services/:slug", "destination": "/#services", "permanent": false },
-    { "source": "/services", "destination": "/#services", "permanent": false },
-    { "source": "/one-hour-delivery", "destination": "/#materials", "permanent": false },
-    { "source": "/how-it-works", "destination": "/#how", "permanent": false },
-    { "source": "/partners", "destination": "/#partners", "permanent": false },
-    { "source": "/about", "destination": "/#about", "permanent": false },
-    { "source": "/contact", "destination": "/#enquire", "permanent": false }
-  ]
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
 }

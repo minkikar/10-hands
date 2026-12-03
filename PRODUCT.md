@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro, static output (`npm run build` → plain HTML). Chosen by the user, 2026-11-27. No backend.
+React + Vite, static output (`npm run build` → `dist/`). Three.js via React Three Fiber for the hero. Moved from Astro, 2026-12-03. No backend.
 
 ## Users
 
